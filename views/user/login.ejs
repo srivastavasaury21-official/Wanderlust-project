@@ -1,0 +1,30 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+   <h1>Login</h1>
+   <br>
+    <form action="/login" method="post" novalidate class="needs-validation">
+   <div class="form-adusting">
+    <label for="username" class="form-label"><b>username</b></label>
+     <input type="text" 
+       name="username" 
+       placeholder="Enter Username"
+       class="form-control" required >
+   </div>
+   <br>
+   <div class="form-adusting">
+    <label for="password" class="form-label"><b>Password</b></label>
+     <input type="password" 
+       name="password" 
+       placeholder="Enter Password"
+       class="form-control" 
+       required >
+   </div>
+   <br>
+  <div>
+     <button class="btn btn-success">Login</button>
+   </div>
+    </form>
+   
+   
+</body>
+</html>

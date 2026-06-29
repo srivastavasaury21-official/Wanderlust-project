@@ -1,0 +1,58 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+  <div class="row ">
+    <div class="col-6" ></div>
+  </div>
+    <h1>Create a New Listings</h1>
+   <form action="/listings" method="post" novalidate
+    class="needs-validation"
+    enctype="multipart/form-data"> >
+
+   <div class="form-adusting">
+    <label for="title" class="form-label"><b>Title</b></label>
+     <input type="text" 
+       name="title" 
+       placeholder="Enter title"
+       class="form-control" required >
+       <div class="valid-feedback">title looks good</div>
+   </div>
+     <br> <br>
+   <div class="form-adusting">
+      <label for="description" class="form-label" ><b>Description</b></label>
+    <textarea name="description" class="form-control"  required  ></textarea>
+    <div class="invalid-feedback">please write a sort description</div> 
+   </div>
+    <br> <br>
+
+   
+   <div class="form-adusting">
+    <label for="image" class="form-label"><b>Upload Image</b></label>
+    <input type="file"  name="image" class="form-control">
+   </div>
+     <br> <br>
+   <div class="form-adusting">
+    <label for="price" class="form-label"><b>Enter price</b></label>
+    <input type="text" name="price" class="form-control" placeholder="Enter Price" required >
+    <div class="invalid-feedback">price to be added</div>
+   </div>
+
+   <br> <br>
+
+   <div class="form-adusting">
+    <label for="location" class="form-label"><b>Enter Location</b></label>
+     <input type="text"   name="location" placeholder="Enter location" class="form-control" required  >
+     <div class="invalid-feedback">location to be added</div>
+   </div>
+         <br> <br>
+   <div class="form-adusting"> 
+    <label for="country" class="form-label"><b>Enter Country </b></label>
+     <input type="text"   name="country" placeholder="Enter Country" class="form-control" required >
+     <div class="invalid-feedback">country to be added</div>
+   </div>
+    <br> 
+    <div class="button">
+        <button class="btn btn-dark">Add</button>
+    </div>
+   
+   </form>
+</body>

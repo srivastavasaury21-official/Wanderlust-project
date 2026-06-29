@@ -1,0 +1,75 @@
+<% layout("/layouts/boilerplate") %>
+<script>
+  const  maptoken ="<%=process.env.MAPBOX_TOKEN %>"
+  const coordinates = <%-JSON.stringify(searchid.geometry.coordinates) %>
+  const title="<%=searchid.title%>"
+</script>
+<body>
+    <form action="/listings/<%=searchid._id%>/edit?_method=PUT" method="post" novalidate class="needs-validation" encType="multipart/form-data">
+     <div class="row">
+        <div class="col-6 offset-3">
+         <h1>Edit your Listings</h1>
+        <div class="edit-form-adusting">
+             <label for="title" class="form-label"><b>Title</b></label>
+           <input type="text" name="searchid[title]" value="<%= searchid.title %>" class="form-control" required> 
+           <div class="valid-feedback">title looks good</div>
+        </div>
+        
+        <br> <br>
+           
+        <div class="edit-form-adusting">
+             <label for="description" class="form-label"><b>Description</b></label>
+           <textarea name="searchid[description]" value="<%= searchid.description %>" class="form-control" required><%= searchid.description %></textarea>
+           <div class="invalid-feedback">please add a sort description</div>
+        </div>
+
+     <br> <br>
+   
+      <div class="edit-form-adusting"> 
+           <label for="image" class="form-label"><b>Image preview</b></label>
+         <img src="<%=originalurl%>" alt="listing_image" height="200rem;">
+      </div>
+       <br>
+
+       <div class="edit-form-adusting"> 
+           <label for="image" class="form-label"><b>Upload new  Image</b></label>
+         <input type="file"  name="searchid[image][url]" value="<%= searchid.image.url %>" >
+      
+
+     <br> <br>
+     
+     <div class="edit-form-adusting">
+             <label for="price" class="form-label"><b>Price</b></label>
+            <input type="text" name="searchid[price]" value="<%= searchid.price %>" class="form-control" required>
+            <div class="invalid-feedback">please add Price</div>
+        </div>
+
+     <br> <br>
+     
+     <div class="edit-form-adusting">
+             <label for="location" class="form-label"><b>Location</b></label>
+           <input type="text"   name="searchid[location]" value="<%= searchid.location %>" class="form-control" required>
+           <div  class="invalid-feedback">please add location</div>
+        </div>
+
+     <br> <br>
+
+      <div class="edit-form-adusting">
+             <label for="country" class="form-label" ><b>Country</b></label>
+          <input type="text" name="searchid[country]"   value="<%= searchid.country %>" class="form-control" required>
+          <div class="invalid-feedback">please add Country</div>
+        </div>
+
+     <br> <br>
+
+
+     <div class="button">  
+        <!-- // similar styling as done for add button using same class // -->
+         <button class="btn btn-dark">Edit</button>
+     </div>
+     </div>
+     </div>
+     
+   </form>
+</body>
+</html>
