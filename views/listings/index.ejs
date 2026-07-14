@@ -2,6 +2,7 @@
 
 <body>
 
+<div class="navbar2">
 
   <div class="filters">
     <div class="filter">
@@ -28,6 +29,7 @@
       <div><i class="fa-solid fa-mountain"></i></div>
         <p>Mountain Side</p>
         </div>
+        </div>
 
 
 <div class="tax-switch ms-auto ">
@@ -36,18 +38,22 @@
   <label class="form-check-label" for="switchCheckDefault">See Taxable Price</label>
 </div>
 </div>
-        </div>
+</div>
+
+        
 
   
  
   
-    <div class="row  row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
+    <div class="all-listings" >
+   
+
+      
       <% for( list of alllistings)
     {%>
       <a href="/listings/<%=list._id%>" class="listing-link">
     <div class="card">
-    <img src="<%=list.image.url%>" class="card-img-top" alt="listing_image" height="180rem">
-    <div class="card-img-overlay"><b>abcd</b></div>
+    <img src="<%=list.image.url%>" class="card-img-top" alt="listing_image" >
     <div class="card-body">
     <p class="card-text">
      
@@ -58,9 +64,11 @@
      
    </div>
   </div>
+ 
   </a>
   <%}%>
     </div>
+
     
 <script src="/js/script1.js"> </script>
    

@@ -15,10 +15,10 @@ router3.route("/signup").get(usercontroller.signupUser)
 // Login page
 router3.route("/login").get((req,res)=>
 {
-  req.flash("failure","you are signed Up");
+  req.flash("failure","you are not signed Up");
 res.render("user/login.ejs");
 })
-.post(saveRedirectUrl,passport.authenticate('local', { failureRedirect: '/login',failureFlash:true ,}),usercontroller.loginpage);
+.post(saveRedirectUrl,passport.authenticate('local', { failureFlash:true ,failureRedirect: '/login'}),usercontroller.loginpage);
 
 
 

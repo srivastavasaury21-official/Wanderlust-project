@@ -1,22 +1,20 @@
 /* body{
     background-color:aliceblue;
 } */
- html, body {
-  height: 100%;
-  margin: 0;
-}
 
 body {
-    min-height: 100%;
-    display: grid;
-    grid-template-rows: auto 1fr auto; /* Header/Nav, Main Content (grows), Footer */
+    /* min-height: 100%; */
+    /* display: grid; */
+    /* grid-template-rows: auto 1fr auto; Header/Nav, Main Content (grows), Footer */
     margin: 0;
+    padding: 0;
 }
 
 /* NAVBAR STYLING */
 .footer
 {
     margin-bottom: 0rem !important;
+    position: fixed;
  
 }
 .navbar{
@@ -87,12 +85,13 @@ body {
 .card{
     border: none !important;
     margin-bottom: 2rem;
+   
 } 
 
 .card-img-top{
     border-radius: 1rem !important;
-    width: 100% !important;
-    object-fit: cover !important;
+    width: 100vw;
+    height: 30vh;
 
 }
 .card-body{
@@ -109,11 +108,11 @@ body {
 }
 
 /* card effect */
-.card-img-overlay{
-    opacity: 0 ;
+.card-img-top{
+    opacity: 1 ;
 }
-.card-img-overlay:hover{
-   opacity: 0.3;
+.card-img-top:hover{
+   opacity: 0.7;
    background-color: gray;
 }
 /* form adjusting  done for creating new list */
@@ -198,21 +197,7 @@ body {
     margin-left: 30rem;
 }
 
-/* .review-card-body{
-     display: flex !important; 
-    flex-wrap: wrap !important;
-   border: 1px solid black !important;
-} */
 
- /* .review-container{
-    display: flex !important;
-    flex-direction: row !important;
-    display:inline-block !important;
-    flex-wrap: wrap !important;
-    justify-content:flex-start !important;
-    justify-content: space-evenly !important;
-    margin-right: 12rem; 
-} */
 #map {
     height : 400px;
     width: 100vh;
@@ -231,15 +216,24 @@ margin-left:15rem;
     align-items: center !important;
 }
  
+.navbar2{
+     display: flex;
+     flex-wrap: wrap;
+     justify-content: space-evenly;
+}
+
 .filters{
       display: flex;
       flex-direction: row;
-       justify-content: center; 
+       justify-content: space-around; 
       text-align: center;
+      flex-wrap: wrap;
+    
     }
      .filter{
       text-align: center;
-      margin-right: 5rem;
+      margin-right: 0.5rem;
+      /* gap: auto; */
       margin-top: 1rem;
      }
      .tax-switch{
@@ -252,6 +246,7 @@ margin-left:15rem;
       margin-bottom: 1rem;
       border-radius: 1rem;
       margin-left: 2rem;
+      text-align: center;
      }
      
 
@@ -301,15 +296,7 @@ margin-left:15rem;
         margin-right: 1rem;
      }
 
-     /* /* .reviews
-     {
-        display: flex;
-        /* grid-template-columns: 300px 300px ; */
-     /* } */
 
-     /* .card-body-for-review{
-        border:1px solid #222;
-     }  */
 
 
      .review{
@@ -320,3 +307,25 @@ margin-left:15rem;
          
          gap: 5px;
      }
+
+     .all-data{
+        display: flex;
+        flex-wrap: wrap;
+     }
+
+.all-listings{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    /* gap: 1rem; */
+    margin: 0;
+    padding: 0;
+    /* width: 100vh; */
+    
+}
+
+
+.Navbar{
+    display: flex;
+    justify-content: space-between;
+}

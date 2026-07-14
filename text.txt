@@ -1,0 +1,141 @@
+class="row  row-cols-lg-3 row-cols-md-2 row-cols-sm-1 all-data"
+
+
+
+
+
+
+<body>
+
+
+  <div class="filters">
+    <div class="filter">
+      <div><i class="fa-sharp fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+            </div>
+
+        <div class="filter">
+      <div><i class="fa-solid fa-bed" ></i></div>
+        <p>Rooms</p>
+        </div>
+        
+        <div class="filter">
+      <div><i class="fa-sharp fa-solid fa-person-swimming"></i></div>
+        <p>villa</p>
+        </div>
+
+        <div class="filter">
+      <div><i class="fa-sharp fa-solid fa-umbrella-beach"></i></div>
+        <p>beachside</p>
+        </div>
+
+        <div class="filter">
+      <div><i class="fa-solid fa-mountain"></i></div>
+        <p>Mountain Side</p>
+        </div>
+
+
+<div class="tax-switch ms-auto ">
+              <div class="form-check-reverse form-switch  ">
+  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+  <label class="form-check-label" for="switchCheckDefault">See Taxable Price</label>
+</div>
+</div>
+        </div>
+
+  
+ 
+  
+    <div class="all-listings" >
+   
+
+      
+      <% for( list of alllistings)
+    {%>
+      <a href="/listings/<%=list._id%>" class="listing-link">
+    <div class="card">
+    <img src="<%=list.image.url%>" class="card-img-top" alt="listing_image" >
+    <div class="card-body">
+    <p class="card-text">
+     
+        <b><%= list.title%><br></b>
+        <%= list.price.toLocaleString("en-IN") %> / night
+       <i class="tax-info">&#x2B 18%GST</i>
+     </p>
+     
+   </div>
+  </div>
+ 
+  </a>
+  <%}%>
+    </div>
+
+    
+<script src="/js/script1.js"> </script>
+   
+
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    
+    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass"></i></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup ">
+      <div class="navbar-nav ">
+        <a class="nav-link" href="/listings"><b>Explore</b></a>
+      </div>
+     <div class="d-flex ms-auto ">
+       <form class="d-flex" role="search" action="/listings/search" method="post">
+      <input class="form-control me-2" type="search" placeholder="Search Destinations" aria-label="Search" name="searchCountry">
+      <button class="btn btn-outline-white search-button" type="submit"><i class="fa-sharp fa-solid fa-magnifying-glass"></i><b>Search</b></button>
+    </form>
+     </div>
+     </div>
+     
+    
+     
+      <div class="navbar-nav ms-auto navbar-device Navbar-activity">
+        <div></div>
+           <a class="nav-link create" href="/listings/new" ><b>Airbnb your home</b></a>
+           </div>
+           <div>
+         <% if (!currUser) { %>
+        <a class="nav-link sign-up" href="/signup"><b>Sign Up</b></a>
+        </div>
+        <div>
+        <a class="nav-link login" href="/login"><b>Login</b></a>
+      <% } %>
+      </div>
+      <div >
+      <% if (currUser) { %>
+        <a class="nav-link logout" href="/logout"><b>Logout</b></a>
+      <% } %>
+      </div>
+    </div>
+    </div>
+</nav>
