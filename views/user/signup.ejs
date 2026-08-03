@@ -1,8 +1,11 @@
 <% layout("/layouts/boilerplate") %>
 <body>
-   <h1>Signup on Wanderlust </h1>
+   <h1 class="signup-heading">Signup on Wanderlust </h1>
    <br>
-    <form action="/signup" method="post" novalidate class="needs-validation">
+   <div class="signup-form">
+
+  <div >
+    <form   action="/signup" method="post" novalidate class="needs-validation">
    <div class="form-adusting">
     <label for="username" class="form-label"><b>username</b></label>
      <input type="text" 
@@ -32,10 +35,10 @@
    </div>
    <br>
   <div>
-     <button class="btn btn-success">Sign up</button>
+     <button class="btn btn-success signup-btn">Sign up</button>
    </div>
     </form>
-   
-   
+   </div>
+    </div>
 </body>
 </html>

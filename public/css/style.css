@@ -1,331 +1,436 @@
-/* body{
-    background-color:aliceblue;
-} */
-
-body {
-    /* min-height: 100%; */
-    /* display: grid; */
-    /* grid-template-rows: auto 1fr auto; Header/Nav, Main Content (grows), Footer */
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
-
-/* NAVBAR STYLING */
-.footer
-{
-    margin-bottom: 0rem !important;
-    position: fixed;
- 
-}
-.navbar{
-    height: 5rem;
-    background-color: white;
-}
-.fa-compass{
-    color:#fe424d;
-    font-size: 2rem;
-}
-.nav-link{
-    color: #222 !important;
-}
-
-
-/* FOOTER STYLING  */
-
-#f-info{
-    display:flex;
-    background-color: #ebebeb;
-    height: 8rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    /* align-items: space-evenly; */
-    text-align: center;
-       flex-shrink: 0;
-       margin-bottom: 0%;
-
-}
-
-.f-info-links{
-    width: 100%;
-     vertical-align: middle;
-}
-.f-info-socials{
-  width: 100%;
-  font-size: 1.3rem;
-  margin-right: 1.2rem;
-}
-.f-info-socials{
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-
-.f-info-socials i{
-     margin-right: 1.4rem;
-     margin-left: 1.2rem;
-}
-
-.f-info-links a{
-    text-decoration: none;
-    color: #222
-}
-
-.f-info-links a:hover{
- text-decoration: underline;
-}
-
-.f-info-brands{
-   margin-right: 2rem !important;
-}
-
-/* CARDS STYLE */
-
-.card{
-    border: none !important;
-    margin-bottom: 2rem;
-   
-} 
-
-.card-img-top{
-    border-radius: 1rem !important;
-    width: 100vw;
-    height: 30vh;
-
-}
-.card-body{
-    padding: 0% !important;
-
-
-}
-
-.card-text p{
-   font-weight: 700 !important;
-}
-.listing-link{
-    text-decoration: none !important;
-}
-
-/* card effect */
-.card-img-top{
-    opacity: 1 ;
-}
-.card-img-top:hover{
-   opacity: 0.7;
-   background-color: gray;
-}
-/* form adjusting  done for creating new list */
-
-.form-adusting{
-    padding-right: 5rem;
-    padding-left: 5rem;
-
-}
-.btn{
-    text-align: center;
-    display: flex;
-  justify-content: center !important;
+html,body{
+    height: 100%;
   
-  margin-bottom: 1px;
-  background-color: #fe424d !important;
-   color: white;
 }
-.button{
-  display: flex;
-  justify-content: center !important;
+/* STYLING RELATED TO NAVBAR */
+
+.navbar{
+    
+  padding:0 !important ;
+  position: fixed;
+  /* z-index: 1000 !important; */
+  top: 0;
+  left:0 ;
+  width: 100%;
+  font-weight: 500;
 }
 
-/* edit form adusting */
-.edit-form-adusting{
-    padding-right: 5rem;
-    padding-left: 5rem;
-}
-      /* show listing styles */
-.btn-show{
-    text-decoration: none !important;
+.navbar-container-fluid
+{
+    display: flex;
+    gap: 1rem;
+    background-color: #adc6cd;
     color: white;
-    padding:0 2% 0 2% !important;
-
-}
-.edit-delete{
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    justify-content: space-around !important;
-    margin-right: 12rem;
-    padding : 0% !important;
-}
-.title-show{
-    text-align: center !important;
-    margin-bottom: 1rem;
-}
-.btn-dark-white{
-    background-color: black !important;
-    color: white !important;
-    /* margin-bottom: 1rem !important;
-    margin-left: 15rem !important; */
+    /* height: 4rem; */
+    padding: 1rem 0 1rem 0;
 }
 
-.message
+.logo
 {
-    display:flex !important;
-    text-align: center !important;
-
-}
-.alert
-{
-    width: 35rem !important;
-    /* padding-left: 15rem !important; */
-    display: flex !important;
-    justify-content: center !important;
+    /* color:#fe424d;  */
+    display: flex ;
     align-items: center;
-    margin-left: 20rem;
-    margin-top: 2rem;
-}
-.comment{
-    /* display: flex !important; */
-    /* justify-content: center !important; */
-    margin-left: 12rem !important;
-    margin-top: 2rem;
+
 }
 
 
+.menu
+{
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 1rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
 
-.btn-success{
-    text-align: center !important;
-    margin-left: 30rem;
+.search-button
+{
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media (min-width:1200px) {
+    .search-box
+    {
+        margin-left: 10rem;
+    }
+}
+
+@media (max-width:700px) {
+    .menu{
+        display: flex;
+        flex-direction: column;
+    }
 }
 
 
-#map {
-    height : 400px;
-    width: 100vh;
-margin-left:15rem;
+/* footer styling */
+
+footer{
+
+   position: relative;
+   bottom: 0;
+   padding: 2rem;   
+   width: 100%;
+   display: flex !important;
+   justify-content: center;
+   /* gap: 2rem !important; */
+   align-items: center;
+   background-color: #5f5f55;
+   color: white;
+   
+}
+
+
+
+/* styling of signup and login page  */
+
+
+    .signup-form
+    {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        border: 2px solid blue;
+        border-radius: 25px;
+        flex-wrap: wrap;
+        padding: 1rem;
+        background-color: aliceblue;
+         margin:  0 2rem 2rem  2rem;
+    }
+ @media  (min-width:600px) {
+      .signup-form
+      {
+        margin:  0 10rem 4rem 10rem;
+
+      }
+
+      .signup-btn
+    {
+    margin: 0 0 0 3rem;
+    }
+    
  }
 
-.submit-button{
-    margin-left: -12rem !important;
-}
-
-.review-card-body{
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    justify-content: space-around !important;
-    align-items: center !important;
-}
- 
-.navbar2{
-     display: flex;
-     flex-wrap: wrap;
-     justify-content: space-evenly;
-}
-
-.filters{
-      display: flex;
-      flex-direction: row;
-       justify-content: space-around; 
-      text-align: center;
-      flex-wrap: wrap;
-    
+    .signup-heading
+    {
+        margin-top:2rem ;
+        text-align: center !important;
     }
-     .filter{
-      text-align: center;
-      margin-right: 0.5rem;
-      /* gap: auto; */
-      margin-top: 1rem;
-     }
-     .tax-switch{
-      /* margin-left: 1rem;
-      margin-top: 1rem; */
-      /* display: flex; */
-      border: 2px solid #fe424d;
-      padding: 0.5rem 0.5rem 0 0.5rem;
-      margin-top: 1rem;
-      margin-bottom: 1rem;
-      border-radius: 1rem;
-      margin-left: 2rem;
-      text-align: center;
-     }
-     
 
-     .search-button
-     {
-        /* display: flex; */
-        /* flex-wrap: wrap; */
-        border-radius: 5% !important;
-        /* padding: 0 !important; */
-        /* margin-right: 3rem; */
-     }
-     .search-button i
-     {
-        display: inline !important;
+  
+    .login-form
+    {
+        border: 2px solid blue;
+        border-radius: 25px;
+        padding: 1rem;
+        background-color: aliceblue;
+        margin: 0 1rem 2rem 1rem ;
+       
+    }
 
-     }
-     .filter
-     {
-        opacity: 1;
-     }
+     @media (min-width:600px ) {
+      .login-form
+      {
+        margin:  0 10rem 10rem 10rem;
 
-     .filter:hover
-     {
-        opacity: 0.5;
-     }
+      }
+}
 
-     .tax-info
-     {
-        display: none;
-     }
+    .login-heading
+    {
+        margin-top:2rem ;
+        text-align: center !important;
+    }
 
-     .sign-up
-     {
-        border: 2px solid #fe424d !important;
+    .login-button
+    {
+          text-align: center;
+    }
+  
+
+/* INDEX PAGE STYLING */
+
+.all-cards
+{
+   margin: 1rem 0 3rem 0;
+    /* border:2px solid black; */
+    display : grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    column-gap:15rem;
+    row-gap:5rem;
+    justify-items:center;
+    align-items: center;
+      
+   
+}
+
+.collection
+{
+    display: flex;
+    justify-items: center;
+    align-items: center;
+
+}
+
+.filters
+{
+   display: flex;
+   flex-wrap: wrap;
+
+   gap: 2.5rem;
+   margin: 1rem 2rem 1rem 2rem;
+   align-items: center;
+}
+
+.filter
+{
+    text-align: center;
+    opacity: 1;
+}
+
+.filter:hover
+{
+    opacity: 0.6;
+}
+
+.form-switch
+{
+    border: 2px solid #fe424d;
+    border-radius: 10px;
+    justify-self: flex-end;
+    padding: 0.5rem;
+    margin: 1rem 1rem 2rem 1rem;
+}
+
+
+@media (min-width:900px) {
+    .all-cards
+{
+   margin: 1rem 4rem 3rem 4rem;
+    /* border:2px solid black; */
+    display : grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    column-gap:15rem;
+    row-gap:5rem;
+    justify-items:center;
+    align-items: center;  
+   
+}
+}
+
+.index-cards
+{
+    opacity: 1;
+  box-shadow: #5f5f55 0px 0px 10px 0px;
+}
+
+.index-cards:hover
+{
+
+    opacity: 0.6;
+   
+}
+
+.card-body
+{
+    text-decoration: none !important;
+}
+/* show page styling */
+
+/* .show-body{
+
+   display: grid;
+   grid-template-columns: 
+
+} */
+   
+.card-image-show
+    {
+        display: grid;
+        justify-items: center;
+        align-items: center;
+        height: 15rem;
         border-radius: 5px;
-        background-color: #fe424d !important;
-     }
-     .login
-     {
-        border: 2px solid #fe424d !important;
+       margin: 1rem 1.5rem 1rem 1.5rem !important; 
+    } 
+    @media (min-width:900px) { 
+      .card-image-show
+    {
+        display: grid;
+        justify-items: center;
+        align-items: center;
+        height: 15rem;
         border-radius: 5px;
-        margin-right: 1rem;
-        margin-left: 1rem;
-     }
+       margin: 1rem 15rem 1rem 15rem !important; 
+    } 
+}
+    .show-heading
+    {
+        text-align: center;
+        margin: 1rem 0 0 0 ;
+    }
 
-    .create{
-        margin-right: 1rem;
-     }
-
-
-
-
-     .review{
-        border:4px solid  #222;
-     }
-     .review-box{
-         border:0.5px solid  green;
-         
-         gap: 5px;
-     }
-
-     .all-data{
+    
+    .edit-delete
+    {
+        margin: 1rem 0 1rem 0;
         display: flex;
-        flex-wrap: wrap;
-     }
+        justify-content: space-around;
+    }
 
-.all-listings{
+    .reviews-form
+    {
+     margin: auto;
+    }
+    .comment
+    {
+        text-align: center;
+        margin: 1rem 0 1rem 0;
+    }
+
+    .review-box
+    {
+        
+          display: grid;
+          grid-template-columns:repeat(auto-fit,  minmax(18rem, 1fr));
+          justify-content: center;
+          align-content: center;
+          
+     
+    }
+
+    .internal-review-box
+    {
+        margin: 1rem;
+         border: 2px solid rgb(6, 5, 6);
+         padding: 1rem;
+         border-radius: 25px;
+       
+    } 
+    .review-grid-box
+    {
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-content:center;
+        align-content: center;
+    }
+    .reviews-submit-button
+    {
+        text-align: center !important;
+    }
+
+
+/* NEW FORM STYLING */
+
+.new-form-grid-box
+{
+    display: grid;
+    justify-items: stretch;
+    align-items: center;
+    margin: 1rem 2rem 1rem 2rem;
+    /* margin: 1rem 1rem 1rem 1rem; */
+    padding: 1rem;
+    background-color: rgba(37, 51, 63, 0.231);
+    border-radius: 25px;
+    margin-top: 2rem;
+}
+
+/* flash images  */
+.alert-failure
+{
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-evenly;
-    /* gap: 1rem; */
-    margin: 0;
-    padding: 0;
-    /* width: 100vh; */
+    justify-content: center;
+    align-content: center;
+    margin-top: 2rem !important;
     
+}
+@media (min-width:900px) {
+    .alert-success
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    margin: 1rem 10rem 1rem 10rem;
+}
+.alert-danger
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    margin: 1rem 10rem 1rem 10rem;
+}
+}
+
+.alert-success
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+   
 }
 
 
-.Navbar{
-    display: flex;
-    justify-content: space-between;
+/* EDIT FORM STYLING */
+.edit-form-grid-box
+{
+    display: grid;
+    justify-items: stretch;
+    align-items: center;
+    margin: 1rem 0 1rem 0;
+    /* margin: 1rem 1rem 1rem 1rem; */
+    padding: 1rem;
+    
+}
+
+/* MAP STYLING */
+#map { 
+  
+    height: 400px; 
+    width: 80vw;
+    margin: 2rem 0 2rem 0 ;
+ }
+
+ .map-grid-box
+ {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    margin: 1rem 2rem 1rem 2rem;
+ }
+
+ @media (min-width:900px) { 
+    .map-grid-box
+  {
+      display: grid;
+      justify-items: center;
+      align-items: center;
+      margin: 0 0 0 1rem; 
+
+  }
+}
+
+/* SEARCH PAGE STYLING */
+.search-grid-box
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    justify-items: center;
+    align-items: center;
+    gap: 2rem;
+    margin: 2rem 2rem 35rem 2rem;
+    
+
+
 }

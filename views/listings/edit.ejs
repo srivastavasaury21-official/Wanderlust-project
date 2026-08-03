@@ -5,10 +5,9 @@
   const title="<%=searchid.title%>"
 </script>
 <body>
+     <h1 style="text-align: center; margin: 1rem 0 1rem 0;">Edit your Listings</h1>
+     <div class="edit-form-grid-box">
     <form action="/listings/<%=searchid._id%>/edit?_method=PUT" method="post" novalidate class="needs-validation" encType="multipart/form-data">
-     <div class="row">
-        <div class="col-6 offset-3">
-         <h1>Edit your Listings</h1>
         <div class="edit-form-adusting">
              <label for="title" class="form-label"><b>Title</b></label>
            <input type="text" name="searchid[title]" value="<%= searchid.title %>" class="form-control" required> 
@@ -34,7 +33,7 @@
        <div class="edit-form-adusting"> 
            <label for="image" class="form-label"><b>Upload new  Image</b></label>
          <input type="file"  name="searchid[image][url]" value="<%= searchid.image.url %>" >
-      
+      </div>
 
      <br> <br>
      
@@ -63,12 +62,12 @@
      <br> <br>
 
 
-     <div class="button">  
+     <div class="button" style="text-align: center; margin: 0 0 1rem 0;">  
         <!-- // similar styling as done for add button using same class // -->
          <button class="btn btn-dark">Edit</button>
      </div>
      </div>
-     </div>
+     
      
    </form>
 </body>

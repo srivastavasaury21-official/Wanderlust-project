@@ -152,13 +152,17 @@ module.exports.deletelist=async (req,res,next)=>
 
 module.exports.searchlist=async (req,res,next)=>
 {
-  let{searchCountry}=req.body;
-  console.log(searchCountry);
+  let{searchCountry,id}=req.body;
   let searchList=await listing.find({country:searchCountry});
-  // .populate("owner")
-  // .populate({path:"reviews",populate:{path:"author"}});
-  // console.log("here is the id ",searchList._id);
-// res.send("search is going on ");
+  if(searchList.length==0)
+  {
+    req.flash("failure","No listings found for the specified country");
+    res.redirect("/listings");
+  }
+  else
+  {
+    req.flash("success",`here are the listings for ${searchCountry}`);
+    res.render("listings/search",{searchList});
+  }
 
-res.render("listings/search",{searchList});
 };

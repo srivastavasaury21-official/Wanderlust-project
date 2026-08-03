@@ -1,12 +1,11 @@
 <% layout("/layouts/boilerplate") %>
 <body>
-  <div class="row ">
-    <div class="col-6" ></div>
-  </div>
-    <h1>Create a New Listings</h1>
+  
+    <h1 style="text-align: center; margin: 1rem 0 1rem 0;">Create a New Listings</h1>
+      <div class="new-form-grid-box">
    <form action="/listings" method="post" novalidate
     class="needs-validation"
-    enctype="multipart/form-data"> >
+    enctype="multipart/form-data"> 
 
    <div class="form-adusting">
     <label for="title" class="form-label"><b>Title</b></label>
@@ -31,7 +30,7 @@
    </div>
      <br> <br>
    <div class="form-adusting">
-    <label for="price" class="form-label"><b>Enter price</b></label>
+    <label for="price" class="form-label"><b>price</b></label>
     <input type="text" name="price" class="form-control" placeholder="Enter Price" required >
     <div class="invalid-feedback">price to be added</div>
    </div>
@@ -39,18 +38,19 @@
    <br> <br>
 
    <div class="form-adusting">
-    <label for="location" class="form-label"><b>Enter Location</b></label>
+    <label for="location" class="form-label"><b>Location</b></label>
      <input type="text"   name="location" placeholder="Enter location" class="form-control" required  >
      <div class="invalid-feedback">location to be added</div>
    </div>
          <br> <br>
    <div class="form-adusting"> 
-    <label for="country" class="form-label"><b>Enter Country </b></label>
+    <label for="country" class="form-label"><b>Country </b></label>
      <input type="text"   name="country" placeholder="Enter Country" class="form-control" required >
      <div class="invalid-feedback">country to be added</div>
    </div>
     <br> 
-    <div class="button">
+    </div>
+    <div class="button" style="text-align: center; margin: 0 0 1rem 0;">
         <button class="btn btn-dark">Add</button>
     </div>
    

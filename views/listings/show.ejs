@@ -1,49 +1,45 @@
 <% layout("/layouts/boilerplate") %>
-
+<body>
 <script>
   const  maptoken ="<%=process.env.MAPBOX_TOKEN %>"
   const coordinates = <%-JSON.stringify(lists.geometry.coordinates) %>
   const title="<%=lists.title%>"
 </script>
-    <div class="row">
-        <div class="col-6 offset-3">
 
-     
-    <h2><%= lists.title %></h2>
-    <div class="card" style="width: 30rem;">
-  <img src="<%=lists.image.url%>" class="card-img-top" alt="Lisiting_image" height="200rem;">
-  <div class="card-body">
-   
 
-<p class="card-text"> <b>Owned by:</b> <i style="font-weight: 500; color: orangered;"><%= lists.owner.username %></i></p>
-       <p><%= lists.description %> </p>
-       <p>&#8377;<%= lists.price.toLocaleString("en-IN") %></p> 
-      <p> <%= lists.location %> </p>
-      <p> <%= lists.country %> </p>
-      
+   <div class="show-body">
 
-    </p>
+    <div class="card show-card">
+      <h2 class="show-heading"><%= lists.title %></h2>
+  <img class="card-image card-image-show" src="<%=lists.image.url%>" alt="Lisiting_image" height="200rem;">
+  <div class="card-body card-body-show">
+<p class="card-text card-detials"> <b>Owned by:</b> <i style="font-weight: 500; color: orangered;"><%= lists.owner.username %></i></p>
+<p class="card-details"><%= lists.description %> </p>
+<p class="card-details">&#8377;<%= lists.price.toLocaleString("en-IN") %></p> 
+<p class="card-details">  <%= lists.location %> </p>
+<p class="card-details"> <%= lists.country %> </p>
   </div>
 </div>
+<% if (currUser && currUser._id === lists.owner._id) { %>
+ 
 
     <div class="edit-delete">
-    <button class="btn "><a href="/listings/<%= lists._id%>/edit" class="btn-show">Edit</a></button>
-    <br> <br> <br> 
-    <form action="/listings/<%= lists._id%>?_method=DELETE" method=POST>
-        <button class="btn btn-dark-white button">Delete</button></form>
-           </div>
- 
-  
-   </div>
+    <div>
+      <form action="/listings/<%= lists._id%>/edit"><button class="btn btn-primary">Edit</button></form>
     </div>
-        <hr>
-
-    
-      <h4>Leave a review </h4>
+    <div>
+     <form action="/listings/<%= lists._id%>?_method=DELETE" method=POST>
+      <button class="btn btn-danger">Delete</button></form>
+    </div>
+    </div>
+    <% } %>
+ 
+  <h4>Leave a review </h4>
       <hr>
      <!-- -->
-
-
+      <div class="review-grid-box">
+     <div class="reviews-form">
+      <% if (currUser && currUser._id === lists.owner._id) { %>
       <form action="/listings/<%=lists._id%>/reviews" method="post" novalidate class="needs-validation">
   
     <fieldset class="starability-grow">
@@ -63,47 +59,49 @@
 
       <br>
     <label for="comment" class="form-label">comment:</label>
-    <textarea name="review[comment]" id="comment" rows="5" cols="50" class="form-control" required ></textarea>
+    <textarea name="review[comment]" id="comment" rows="5" cols="50" style="border: 3px solid #52769a; border-radius: 0.2rem;" class="form-control" placeholder="Comment here" required ></textarea>
        <div class="invalid-feedback">please add your valueable comment</div>
     <div class="comment">
-   <button class="btn btn-dark submit-button ">Submit</button>
-
+   <button class="btn btn-dark reviews-submit-button ">Submit</button>
     </div>
      
     </form>
-     
+        <% } %>
 
-    </div>
+     </div>
+
     <hr>
     <p><b>All Reviews:</b></p>
       <hr>
+       <div class="review-box">
             <%for( list of lists.reviews) { %>
-              <div class="review-box">
-  <p class="card-title "><b>Author:</b><%= list.author.username  %></p>
+              <div class="internal-review-box">
+  <p class="card-title "><b>Author: </b><%= list.author.username  %></p>
      <p class="card-text"><b>Comment:</b><%= list.comment %> </p>
     <p><b>Rating:</b></p>
   <p class="starability-result" data-rating=<%= list.rating %>></p>
- 
-  <form action="/listings/<%= lists._id %>/reviews/<%= list._id %>?_method=Delete" method="POST">
-    <button class="btn btn-outline-dark button">Delete</button>
-</form>
+        <% if (currUser && currUser._id === lists.owner._id) { %>
 
+  <form action="/listings/<%= lists._id %>/reviews/<%= list._id %>?_method=Delete" method="POST">
+    <button class="btn btn-danger">Delete</button>
+</form>
+        <% } %>
+
+</div>
   <% } %> 
- 
-   
-     
-  
- 
       </div>
-         <hr>
+     
       <br>
   
-        <h3>where you'll be</h3>
-        <div id="map">
-     </div>
-   
-<script src="/js/map.js"> </script>
-</body>
-  
+  <h3>where you'll be</h3>
+ 
+  <div class="map-grid-box">
+  <div id="map" >
+  </div>
+   </div>
+  </div>
+  </div>
+  <script src="/js/map.js"> </script>
+  </body>
   
 

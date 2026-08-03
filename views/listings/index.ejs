@@ -2,8 +2,8 @@
 
 <body>
 
-<div class="navbar2">
-
+<br>
+<div class="collection">
   <div class="filters">
     <div class="filter">
       <div><i class="fa-sharp fa-solid fa-fire"></i></div>
@@ -31,45 +31,34 @@
         </div>
         </div>
 
-
-<div class="tax-switch ms-auto ">
-              <div class="form-check-reverse form-switch  ">
-  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
-  <label class="form-check-label" for="switchCheckDefault">See Taxable Price</label>
-</div>
-</div>
-</div>
-
         
+</div>
+ </div>
+ <div class="tax-switch ms-auto  tax-check ">
+              <div class="form-check-reverse form-switch   ">
+  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+  <label class="form-check-label " for="switchCheckDefault">See Taxable Price</label>
+</div>
 
-  
- 
-  
-    <div class="all-listings" >
+<!-- all cards -->
+<div class="all-cards">
+   <% for( list of alllistings)
+    {%>     
+<a href="/listings/<%=list._id%>" class="listing-link">
+  <div class="card index-cards" style="width: 18rem;">
+  <img src="<%=list.image.url%>" class="card-img-top" alt="Listing Image">
+  <div class="card-body">
+    <h5 style="text-decoration: none;" class="card-title"><b ><%= list.title%><br></b></h5>
+    <p style="text-decoration: none;" class="card-text">
+    <%= list.price.toLocaleString("en-IN") %> / night
+    <i class="tax-info">&#x2B 18%GST</i>
+    </p>
    
-
-      
-      <% for( list of alllistings)
-    {%>
-      <a href="/listings/<%=list._id%>" class="listing-link">
-    <div class="card">
-    <img src="<%=list.image.url%>" class="card-img-top" alt="listing_image" >
-    <div class="card-body">
-    <p class="card-text">
-     
-        <b><%= list.title%><br></b>
-        <%= list.price.toLocaleString("en-IN") %> / night
-       <i class="tax-info">&#x2B 18%GST</i>
-     </p>
-     
-   </div>
   </div>
- 
-  </a>
-  <%}%>
-    </div>
-
-    
+</div>
+</a>
+   <%}%>   
+   </div>
 <script src="/js/script1.js"> </script>
    
 

@@ -33,10 +33,24 @@ module.exports.signupData=async(req,res)=>
 
 module.exports.loginpage=function(req, res) {
     req.flash("success","welcome back to wanderlust!");
-    let redirectUrl=res.locals.redirectUrl || "/listings";
-    console.log("this is the redirect url:",redirectUrl);
-    res.redirect(redirectUrl);
+    if(!req.isAuthenticated())
+    {
+      req.flash("failure","you must be logged in to do that!");
+      // res.redirect("/login");
+    }
+    let redirectUrl=res.locals.redirectUrl ;
+    // console.log("this is the redirect url:",redirectUrl);
+    // res.redirect(`${redirectUrl}`);
+    if(redirectUrl)
+    {
+      console.log("done");
+      res.redirect(`${redirectUrl}`);
+  }
+  else
+  {
+    res.redirect("/listings");
   };
+};
 
   module.exports.logout=(req,res,next)=>
   {
