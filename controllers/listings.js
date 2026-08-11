@@ -64,7 +64,7 @@ console.log("THIS IS THE FILENAME OF THE IMAGE :",filename);
   //  let newresponse=await newlist.findById(id);
   //  newresponse.geometry=response.body.features[0].geometry;
   //  await newresponse.save();
-   console.log("THIS IS THE DATA OF THE SAVED LISTING :",savelisting);
+  //  console.log("THIS IS THE DATA OF THE SAVED LISTING :",savelisting);
    req.flash("success","New listing created successfuly");
    res.redirect("/listings");
 };
@@ -81,8 +81,8 @@ module.exports.showlist=async (req,res,next)=>
 
   //  lists.geometry=req.body.features[0].geometry;
 // console.log("HERE THE DATA OF COORDINATES ARE RECIEVED :",lists.geometry);
-console.log("HERE THE DATA OF LISTING IS RECIEVED :",lists);
-   console.log( 'the data of the owner from list :',lists.owner);
+// console.log("HERE THE DATA OF LISTING IS RECIEVED :",lists);
+  //  console.log( 'the data of the owner from list :',lists.owner);
   //  console.log( 'this is the curr owner :',res.locals.currUser);
   
   if(!lists)
@@ -93,7 +93,7 @@ console.log("HERE THE DATA OF LISTING IS RECIEVED :",lists);
    }
 
 
-   console.log("THIS IS THE DATA OF THE currUser :",req.user);
+  //  console.log("THIS IS THE DATA OF THE currUser :",req.user);
   res.render("listings/show",{lists});
 };
 
@@ -122,7 +122,7 @@ module.exports.updatelist=async (req,res,next)=>
    return res.redirect(`/listings/${id}`);
   };
   let fetchData=await  listing.findByIdAndUpdate(id,{...req.body.searchid});
-  console.log("THIS IS THE DATA OF THE FETCHED LISTING :",fetchData);
+  // console.log("THIS IS THE DATA OF THE FETCHED LISTING :",fetchData);
   if(typeof req.file !== "undefined")
   {
        let url=req.file.path;
@@ -132,7 +132,7 @@ let filename=req.file.filename;
     url:url,};
    let newresponse=fetchData.geometry;
    
-    console.log("THIS IS THE DATA OF THE checklisting:",fetchData);
+    // console.log("THIS IS THE DATA OF THE checklisting:",fetchData);
 
   await fetchData.save();
   }

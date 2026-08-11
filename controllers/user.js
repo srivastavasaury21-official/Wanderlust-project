@@ -39,7 +39,7 @@ module.exports.loginpage=function(req, res) {
       // res.redirect("/login");
     }
     let redirectUrl=res.locals.redirectUrl ;
-    // console.log("this is the redirect url:",redirectUrl);
+    console.log("this is the redirect url:",redirectUrl);
     // res.redirect(`${redirectUrl}`);
     if(redirectUrl)
     {
@@ -48,6 +48,7 @@ module.exports.loginpage=function(req, res) {
   }
   else
   {
+    req.flash("failure","some error occured ");
     res.redirect("/listings");
   };
 };
